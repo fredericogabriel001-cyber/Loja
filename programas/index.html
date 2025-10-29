@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="stylesheet" href="style.css">
+  <title>Loja — Trabalho Thiago</title>
+  <!-- -->
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="faixa">
+      <div class="logo">
+        <div class="ponto-logo"></div>
+        <span>Loja</span>
+      </div>
+      <form class="busca" onsubmit="event.preventDefault(); buscarProdutos();">
+        <input id="entradaBusca" type="search" placeholder="Buscar produtos..." />
+        <button type="submit">Buscar</button>
+      </form>
+      <div class="acoes">
+        <button class="botao" id="abrirCarrinho">🛒 <span class="contador-carrinho" id="contadorCarrinho">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="conteudo">
+    <div class="linha" style="margin-bottom:10px">
+      <div class="suave" id="quantidadeResultados">0 resultados</div>
+    </div>
+    <div class="produtos" id="grade"></div>
+  </main>
+
+  <!-- Gaveta do Carrinho -->
+  <aside class="gaveta" id="gaveta">
+    <header>
+      <strong>Seu carrinho</strong>
+      <button onclick="fecharCarrinho()">✕</button>
+    </header>
+    <div class="conteudo-gaveta" id="listaCarrinho"></div>
+  </aside>
+
+  <div class="aviso" id="aviso"></div>
+
+  <script>
+  // Produtos disponíveis
+  var produtos = [
+    {id:1, titulo:'balinha', categoria:'doce', preco:0.90},
+    {id:2, titulo:'pirulito', categoria:'doce', preco:1.00}
+  ];
+
+  var carrinho = [];
+  var termoBusca = "";
+
+  var grade = document.getElementById("grade");
+  var contadorCarrinho = document.getElementById("contadorCarrinho");
+
+  function formatarPreco(valor){ 
+    return "R$ " + valor.toFixed(2).replace(".",","); 
+  }
+
+  function mostrarProdutos(){
+    grade.innerHTML = "";
+    var lista = [];
+
+    // Procurar produtos pelo título (busca simples)
+    for(var i=0; i<produtos.length; i++){
+      if(produtos[i].titulo.toLowerCase().indexOf(termoBusca) != -1){
+        lista.push(produtos[i]);
+      }
+    }
+    //mostra busca
+    document.getElementById("quantidadeResultados").textContent = lista.length + " resultados";
+
+    // Criar os cards
+    for(var i=0; i<lista.length; i++){
+      var p = lista[i];
+      var cartao = document.createElement("div");
+      cartao.className = "cartao";
+      cartao.innerHTML =
+        '<div class="miniatura"><img src="" alt="'+p.titulo+'"></div>'+
+        '<div class="titulo">'+p.titulo+'</div>'+
+        '<div class="suave">'+p.categoria+'</div>'+
+        '<div class="linha">'+
+          '<div class="preco">'+formatarPreco(p.preco)+'</div>'+
+          '<button class="comprar" onclick="adicionarCarrinho('+p.id+')">Adicionar</button>'+
+        '</div>';
+      grade.appendChild(cartao);
+    }
+  }
+
+  function buscarProdutos(){
+    termoBusca = document.getElementById("entradaBusca").value.toLowerCase();
+    mostrarProdutos();
+  }
+
+  function adicionarCarrinho(id){
+    //vendo se esta no carrinho
+    var existe = false;
+
+    for(var i=0; i<carrinho.length; i++){
+      if(carrinho[i].id == id){
+        carrinho[i].qtd++;
+        existe = true;
+      }
+    }
+
+    if(!existe){
+      carrinho.push({id:id, qtd:1});
+    }
+
+    atualizarCarrinho();
+    mostrarAviso("Adicionado ao carrinho");
+  }
+
+  function atualizarCarrinho(){
+    var total = 0;
+    for(var i=0; i<carrinho.length; i++){
+      total += carrinho[i].qtd;
+    }
+    contadorCarrinho.textContent = total;
+
+    var lista = document.getElementById("listaCarrinho");
+    lista.innerHTML = "";
+
+    for(var i=0; i<carrinho.length; i++){
+      var p = null;
+      for(var j=0; j<produtos.length; j++){
+        if(produtos[j].id == carrinho[i].id){
+          p = produtos[j];
+        }
+      }
+
+      var el = document.createElement("div");
+      el.className = "item-carrinho";
+      el.innerHTML =
+        '<div class="miniatura"></div>'+
+        '<div>'+p.titulo+'<br><span class="suave">'+formatarPreco(p.preco)+'</span></div>'+
+        '<div>'+
+          '<div class="quantidade">'+
+            '<button onclick="diminuirQtd('+p.id+')">-</button>'+
+            '<input value="'+carrinho[i].qtd+'" onchange="definirQtd('+p.id+',this.value)">'+
+            '<button onclick="aumentarQtd('+p.id+')">+</button>'+
+          '</div>'+
+        '</div>';
+      lista.appendChild(el);
+    }
+  }
+
+  function aumentarQtd(id){
+    for(var i=0; i<carrinho.length; i++){
+      if(carrinho[i].id == id){
+        carrinho[i].qtd++;
+      }
+    }
+    atualizarCarrinho();
+  }
+
+  function diminuirQtd(id){
+    for(var i=0; i<carrinho.length; i++){
+      if(carrinho[i].id == id && carrinho[i].qtd > 1){
+        carrinho[i].qtd--;
+      }
+    }
+    atualizarCarrinho();
+  }
+
+  function definirQtd(id, valor){
+    for(var i=0; i<carrinho.length; i++){
+      if(carrinho[i].id == id){
+        carrinho[i].qtd = parseInt(valor);
+        if(isNaN(carrinho[i].qtd) || carrinho[i].qtd < 1){
+          carrinho[i].qtd = 1;
+        }
+      }
+    }
+    atualizarCarrinho();
+  }
+
+  function abrirCarrinho(){
+    document.getElementById("gaveta").classList.add("abrir");
+  }
+
+  function fecharCarrinho(){
+    document.getElementById("gaveta").classList.remove("abrir");
+  }
+
+  document.getElementById("abrirCarrinho").addEventListener("click",abrirCarrinho);
+
+  function mostrarAviso(msg){
+    var a = document.getElementById("aviso");
+    a.textContent = msg; 
+    a.style.display = "block";
+    setTimeout(function(){
+      a.style.display = "none";
+    },1500);
+  }
+
+  mostrarProdutos();
+</script>
+</body>
+</html>
