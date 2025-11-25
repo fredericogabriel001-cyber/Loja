@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="stylesheet" href="style.css">
+  <title>Loja — Trabalho Thiago</title>
+  <!-- -->
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="faixa">
+      <div class="logo">
+        <div class="ponto-logo"></div>
+        <span>Loja</span>
+      </div>
+      <form class="busca" onsubmit="event.preventDefault(); buscarProdutos();">
+        <input id="entradaBusca" type="search" placeholder="Buscar produtos..." />
+        <button type="submit">Buscar</button>
+      </form>
+      <div class="acoes">
+        <button class="botao" id="abrirCarrinho">🛒 <span class="contador-carrinho" id="contadorCarrinho">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="conteudo">
+    <div class="linha" style="margin-bottom:10px">
+      <div class="suave" id="quantidadeResultados">0 resultados</div>
+    </div>
+<div class="cartao adicionar-produto" id="cardAdicionar">
+  <div class="titulo">Adicionar novo produto</div>
+
+  <input type="text" id="novoNome" placeholder="Nome do produto" class="input-add" />
+  <input type="text" id="novaCategoria" placeholder="Categoria" class="input-add" />
+  <input type="number" id="novoPreco" placeholder="Preço" class="input-add" />
+
+  <button class="comprar" onclick="adicionarNovoProduto()">Adicionar</button>
+</div>
+    <div class="produtos" id="grade"></div>
+  </main>
+
+  <aside class="gaveta" id="gaveta">
+    <header>
+      <strong>Seu carrinho</strong>
+      <button onclick="fecharCarrinho()">✕</button>
+    </header>
+    <div class="conteudo-gaveta" id="listaCarrinho"></div>
+
+    <footer class="rodape-carrinho">
+      <div id="totalCompra">Total: R$ 0,00</div>
+      <button class="finalizar" onclick="finalizarCompra()">Finalizar Compra</button>
+    </footer>
+
+  </aside>
+
+  <div class="aviso" id="aviso"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

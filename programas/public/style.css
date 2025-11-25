@@ -1,0 +1,345 @@
+/* Paleta de cores e variáveis globais */
+:root{
+      --fundo:#fff5fa;
+      --cartao:#fff3f8;
+      --suave:#b39ddb;
+      --texto:#7a4457;
+      --marca:#f48fb1;
+      --marca-2:#ec407a;
+      --alerta:#e53970;
+      --sombra:0 10px 25px rgba(236,64,122,0.25);
+      --raio:16px;
+    }
+    
+    /* Ajuste padrão da caixa de tamanho */
+    *{box-sizing:border-box}
+
+    /* Corpo geral do site (background e fonte) */
+    body{
+      margin:0;
+      background:linear-gradient(120deg,#ffe1ec,#ffd6ea 50%,#ffccdf);
+      color:var(--texto);
+      font-family: system-ui,Segoe UI,Roboto,Arial;}
+
+    /* Cabeçalho fixo no topo */
+    .cabecalho{
+        position:sticky;
+        top:0;
+        z-index:40;
+        backdrop-filter: blur(12px);
+        background:rgba(255,220,235,.6);
+        border-bottom:1px solid rgba(255,255,255,.06)}
+     
+    /* Layout interno do cabeçalho */
+    .faixa{
+        max-width:1200px;
+        margin:0 auto;
+        padding:14px 16px;
+        display:grid;
+        grid-template-columns:180px 1fr 100px;
+        gap:12px;
+        align-items:center}
+
+    /* Logo da loja */
+    .logo{
+        display:flex;
+        gap:10px;
+        align-items:center;
+        font-weight:800}
+
+    /* Bolinha decorativa da logo */
+    .ponto-logo{
+        width:12px;
+        height:12px;
+        border-radius:50%;
+        background:linear-gradient(135deg,var(--marca),var(--marca-2));
+        box-shadow:0 0 24px var(--marca-2)}
+
+    /* Barra de busca */
+    .busca{
+        display:flex;
+        border:1px solid rgba(255,0,120,.15);
+        background:rgba(255,255,255,.5);
+        border-radius:999px;
+        overflow:hidden}
+
+    /* Campo de texto da busca */
+    .busca input{
+        flex:1;
+        border:0;
+        outline:0;
+        background:transparent;
+        color:var(--texto);
+        padding:12px 14px}
+
+    /* Botão da busca */
+    .busca button{
+        border:0;
+        background:linear-gradient(135deg,var(--marca),var(--marca-2));
+        color:#ffffff;
+        padding:0 16px;
+        font-weight:700;
+        cursor:pointer}
+
+    /* Botões do lado direito do cabeçalho */
+    .acoes{
+        display:flex;
+        justify-content:end;
+        gap:8px}
+
+    /* Estilo dos botões gerais */
+    .botao{
+        border:1px solid rgba(255,0,120,.15);
+        background:rgba(255,255,255,.5);
+        color:var(--texto);
+        padding:10px 14px;
+        border-radius:12px;
+        cursor:pointer}
+
+    /* Contador de itens no carrinho */
+    .contador-carrinho{
+        display:inline-flex;
+        min-width:20px;
+        height:20px;
+        align-items:center;
+        justify-content:center;
+        border-radius:999px;
+        background:var(--alerta);
+        color:#fff;
+        font-size:.75rem;
+        padding:0 6px}
+
+    /* Conteúdo principal da página */
+    .conteudo{
+        max-width:1200px;
+        margin:18px auto;
+        padding:0 16px}
+
+    /* Grid dos produtos */
+    .produtos{
+        display:grid;
+        grid-template-columns:repeat(2,1fr);
+        gap:14px}
+
+    /* Responsivo para celulares */    
+    @media (max-width:780px){.produtos{grid-template-columns:1fr}}
+
+    /* Card do produto */
+    .cartao{
+        background:rgba(255,255,255,.7);
+        border:1px solid rgba(255,0,120,.12);
+        border-radius:16px;
+        padding:12px;
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+        box-shadow:var(--sombra)}
+
+    /* Miniatura da imagem do produto */
+    .miniatura{
+        height: 180px; 
+        width: 100%;
+        border-radius: 12px;
+        background: linear-gradient(135deg,#f8d1e0,#f2bcd1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;}
+
+    /* Imagem do produto ajustada */
+    .miniatura img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center; 
+        transition: transform 0.3s ease;}
+
+    /* Título do produto */
+    .titulo{
+        font-weight:700;
+        min-height:44px}
+
+    /* Valor em destaque */
+    .preco{
+        font-size:1.1rem;
+        font-weight:800;
+        color:var(--marca-2);}
+
+    /* Texto mais suave */
+    .suave{
+        color:var(--suave);
+        font-size:.9rem}
+
+    /* Linha com informações e botões */
+    .linha{
+        display:flex;
+        gap:8px;
+        align-items:center;
+        justify-content:space-between}
+
+    /* Botão de comprar */
+    .comprar{
+        background:linear-gradient(135deg,var(--marca),var(--marca-2));
+        color:#041a1a;
+        font-weight:800;
+        border:0;
+        border-radius:12px;
+        padding:10px;
+        cursor:pointer}
+
+    /* Gaveta lateral do carrinho */
+    .gaveta {
+        position: fixed;
+        top: 60px;
+        right: 0;
+        width: 340px;
+        max-width: 100%;
+        height: calc(100% - 60px);
+        background: #ffd9e8;
+        border-left: 1px solid rgba(255,0,120,.15);
+        box-shadow: var(--sombra);
+        transform: translateX(100%);
+        transition: .3s;}
+
+    /* Classe que abre o carrinho */
+    .gaveta.abrir{
+        transform:translateX(0)}
+
+    /* Cabeçalho da gaveta */
+    .gaveta header{
+        position:relative;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        padding:16px;
+        border-bottom:1px solid rgba(255,255,255,.08)}
+
+    /* Botão fechar carrinho */
+    .gaveta header button {
+        position:absolute;
+        top: 10px;
+        right: 10px;
+        background:transparent;
+        border: 0;
+        color: var(--texto);
+        font-size: 1.5rem;
+        cursor:pointer;
+        line-height: 1;}
+
+    /* Conteúdo interno do carrinho */
+    .gaveta .conteudo-gaveta{
+        padding:16px;
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+        overflow:auto}
+
+    /* Item dentro do carrinho */
+    .item-carrinho{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+        padding: 8px;
+        border-bottom: 1px solid #f3a1c3;}
+
+    /* Ações do item (remover, quantidade) */
+    .acoes-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;}
+
+    /* Botão remover item */
+    .remover-item {
+        background: none;
+        border: none;
+        color: #ef4444;
+        font-size: 18px;
+        cursor: pointer;
+        margin-right: 8px;
+        transition: 0.2s;}    
+
+    /* Controle de quantidade */
+    .quantidade{
+        display:inline-flex;
+        align-items:center;
+        border:1px solid rgba(255,0,120,.15);
+        border-radius:10px;
+        overflow:hidden}
+
+    /* Botões de aumentar/diminuir */       
+    .quantidade button{
+        background:transparent;
+        border:0;
+        color:var(--texto);
+        width:28px;
+        height:28px;
+        cursor:pointer}
+
+    /* Input da quantidade */
+    .quantidade input{
+        width:36px;
+        text-align:center;
+        background:transparent;
+        border:0;
+        color:var(--texto)}
+
+    /* Aviso flutuante */
+    .aviso{
+        position:fixed;
+        bottom:24px;
+        left:50%;
+        transform:translateX(-50%);
+        background:#111827;
+        border:1px solid rgba(255,255,255,.08);
+        padding:10px 14px;
+        border-radius:999px;
+        display:none}
+
+    /* Rodapé do carrinho (total + botão) */
+    .rodape-carrinho {
+        padding: 1rem;
+        border-top: 1px solid var(--suave);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        background: rgba(255,255,255,.03);}
+
+    /* Botão finalizar compra */
+    .finalizar {
+        background-color: var(--marca); 
+        color: #0b122b;
+        font-weight: bold;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background 0.3s;}
+
+    /* Total da compra exibido no carrinho */
+    #totalCompra {
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin-bottom: 12px;
+        color: var(--texto);
+        text-align: center;}
+
+    /* Card de adicionar produtos */
+    .adicionar-produto {
+        border: 2px dashed var(--marca);
+        background: rgba(255,255,255,.6);
+        border-radius: 16px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        box-shadow: var(--sombra);}
+
+    /* Inputs do card de adicionar produtos */
+    .input-add {
+        background: rgba(255,255,255,.7);
+        border: 1px solid rgba(255,0,120,.12);
+        border-radius: 12px;
+        padding: 10px;
+        color: var(--texto);
+        width: 100%;}

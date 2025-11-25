@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "titulo": "balinha",
+    "categoria": "doce",
+    "preco": 0.9
+  },
+  {
+    "id": 2,
+    "titulo": "pirulito",
+    "categoria": "doce",
+    "preco": 1
+  },
+  {
+    "id": 3,
+    "titulo": "chiclete",
+    "categoria": "doce",
+    "preco": 0.5
+  },
+  {
+    "id": 4,
+    "titulo": "cocada",
+    "categoria": "doce",
+    "preco": 1.5
+  }
+]
